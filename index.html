@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/style/index.css">
-    <title>Home</title>
+    <title>GuitarFur</title>
 </head>
 
 <body>
@@ -24,45 +24,76 @@
         </div>
     </div>
 
-    <div class="conteudo-de-cadastro">
-        <div class="modal-conteudo">
-            <span class="fechar" id="fecharModal">&time;</span>
-            <h2>Adicionar Guitarra</h2>
-            <form>
+ <!-- Modal de cadastro -->
+<div class="conteudo-de-cadastro" id="modalCadastro">
 
-                <label>Serie</label>
-                <input type="text">
+    <div class="modal-conteudo">
 
-                <label for="Marcas">Marcas</label>
-                <select id="">
-                    <option value="">Selecionar Marca</option>
-                    <option value="Tagima">Tagima</option>
-                    <option value="Fender">Fender</option>
-                    <option value="Gianini">Gianini</option>
-                    <option value="Gibson">Gibson</option>
-                    <option value="Strinberg">Strinberg</option>
-                </select>
+        <span class="fechar" id="fecharModal">&times;</span>
 
-                 <label for="modelo">Modelo</label>
-                <select id="">
-                    <option value="">Selecionar Modelo</option>
-                    <option value="Stratocaster">Stratocaster</option>
-                    <option value="Lespaul">Lespaul</option>
-                    <option value="Telecaster">Telecaster</option>
-                    <option value="SuperStrato">SuperStrato</option>
-                    <option value="Telecaster">Telecaster</option>
-                </select>
+        <h2>Adicionar Guitarra</h2>
 
-                <button></button>
-            </form>
+        <form id="formGuitarra">
+
+            <label for="serie">Série</label>
+            <input type="text" id="serie" required>
+
+            <label for="Marcas">Marca</label>
+            <select id="Marcas" required>
+                <option value="">Selecionar Marca</option>
+                <option value="Fender">Fender</option>
+                <option value="Gibson">Gibson</option>
+                <option value="Ibanez">Ibanez</option>
+                <option value="Strenberg">Strenberg</option>
+                <option value="Tagima">Tagima</option>
+            </select>
+
+            <label for="modelo">Modelo</label>
+            <select id="modelo" required>
+                <option value="">Selecionar Modelo</option>
+                <option value="Stratocaster">Stratocaster</option>
+                <option value="Les Paul">Les Paul</option>
+                <option value="Telecaster">Telecaster</option>
+                <option value="Superstrato">Superstrato</option>
+            </select>
+
+            <label for="ano">Ano de fabricação</label>
+            <input type="number" id="ano" placeholder="Ex: 2024" required>
+
+            <button type="submit">Cadastrar</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- Histórico -->
+ <div class="conteudo-historico" id="modalHistorico">
+
+    <div class="historico-conteudo">
+
+        <span class="fechar" id="fecharHistorico">&times;</span>
+
+        <h2>Minhas Guitarras</h2>
+
+        <div id="guitarras">
+            Carregando guitarras...
         </div>
+
     </div>
 
-    <div class="navegacao">
-        <button id="card" class="card-1" title="cadastro"></button>
-        <div id="card" class="card-2"></div>
-        <div id="card" class="card-3"></div>
-    </div>
+</div>
+
+<div class="botoes">
+    <button class="botao1" id="abrirModal" title="Cadastro">
+        cadastra <br> guitarra +
+    </button>
+
+    <button class="botaohistorico" id="historico">
+        Ver guitarras
+    </button>
+</div>
 
     <script src="./js/script.js"></script>
 

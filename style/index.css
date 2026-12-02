@@ -17,42 +17,27 @@ body {
     place-items: center;
 }
 
-h1 {
-    cursor: pointer;
-    display: flex;
-    margin: 20px;
+.botoes {
+    background-color: #2a2a2a;
+    top: 40px;
     position: relative;
-    left: 20px;
-    font-weight: 400;
-    letter-spacing: 3px;
-    font-stretch: condensed;
-    color: #000000;
-    font-family: 'principal';
-}
-
-.area-anim {
-    background-color: azure;
-    margin: 40px;
-    height: 310px;
-    border: #000000 solid 1px;
-    border-radius: 5px;
-    width: 100%;
-    min-width: 0;
-}
-
-h1:hover {
-    transform: scale(1.1)
-}
-
-.tit {
-    min-height: 80px;
-    width: 100%;
-    background-color: #989897;
+    border: #161616 solid 1px;
+    height: 200px;
+    width: 98%;
     display: flex;
+    border-radius: 5px;
+    flex-direction: row;
+}
+
+button {
+    width: 98%;
+    border: solid black 1px;
+    margin: 15px;
+    border-radius: 20px;
 }
 
 .g-area {
-     background-color: #2a2a2a;
+    background-color: #2a2a2a;
     position: relative;
     border: #161616 solid 1px;
     height: 400px;
@@ -76,45 +61,224 @@ h1:hover {
 
 }
 
-.cor {
-    border: #080808 solid 1px;
-    border-radius: 5px;
-    height: 30px;
-    width: 80px;
-    position: relative;
-    top: 24px;
-    justify-content: end;
-    margin-left: 1000%;
 
-}  
+.conteudo-de-cadastro {
+    display: none;
 
-#card {
-    cursor: pointer;
-     margin: 40px;
-    height: 760px;
-    border: #000000 solid 1px;
-    border-radius: 5px;
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.7);
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+    padding: 15px;
+}
+
+.modal-conteudo {
+    background: white;
+
     width: 100%;
-    min-width: 0;
+    max-width: 400px;
+
+    padding: 30px;
+    border-radius: 15px;
+
+    position: relative;
+
+    animation: aparecer 0.3s ease;
 }
 
-.card-1 {
-    background-color: white;
-    
+.modal-conteudo h2 {
+    margin-bottom: 25px;
 }
 
-.card-2 {
-    background-color: white;
-    
+.modal-conteudo form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
-.card-3 {
-    background-color: white;
-   
+.modal-conteudo input,
+.modal-conteudo select {
+    padding: 12px;
+
+    border: 1px solid #ccc;
+    border-radius: 8px;
+
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
 }
 
+.modal-conteudo form button {
+    padding: 12px;
 
-#card:hover {
-    transform: scale(1.04);
-      transition: transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+    background: #222;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.fechar {
+    position: absolute;
+
+    right: 20px;
+    top: 10px;
+
+    font-size: 30px;
+    cursor: pointer;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-conteudo {
+        padding: 22px;
+    }
+}
+
+/* Modal escondido inicialmente */
+.conteudo-de-cadastro {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 15px;
+}
+
+/* Histórico escondido inicialmente */
+.historico {
+    display: none;
+    padding: 30px;
+}
+
+/* Cards */
+#guitarras {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,
+            minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.guitarra-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #0002;
+}
+
+.guitarra-card h3 {
+    margin-bottom: 12px;
+}
+
+.guitarra-card p {
+    margin: 8px 0;
+}
+
+/* FUNDO DO HISTÓRICO */
+.conteudo-historico {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.7);
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+    padding: 15px;
+}
+
+/* JANELA DO HISTÓRICO */
+.historico-conteudo {
+    position: relative;
+
+    background: white;
+
+    width: 90%;
+    max-width: 750px;
+
+    max-height: 85vh;
+    overflow-y: auto;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    animation: aparecer 0.3s ease;
+}
+
+.historico-conteudo h2 {
+    margin-bottom: 25px;
+}
+
+/* BOTÃO FECHAR */
+.historico-conteudo .fechar {
+    position: absolute;
+
+    right: 20px;
+    top: 10px;
+
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* LISTA DE GUITARRAS */
+#guitarras {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit,
+            minmax(200px, 1fr));
+
+    gap: 15px;
+}
+
+/* cards do historico */
+.guitarra-card {
+    background: #f2f2f2;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+.guitarra-card h3 {
+    margin-bottom: 12px;
+}
+
+.guitarra-card p {
+    margin: 8px 0;
+}
+
+@media (max-width: 500px) {
+
+    .historico-conteudo {
+        width: 100%;
+        padding: 22px;
+    }
+
+    #guitarras {
+        grid-template-columns: 1fr;
+    }
+
 }
