@@ -20,80 +20,85 @@
         </div>
     </div>
 
- <!-- Modal de cadastro -->
-<div class="conteudo-de-cadastro" id="modalCadastro">
+    <!-- Modal de cadastro -->
+    <div class="conteudo-de-cadastro" id="modalCadastro">
 
-    <div class="modal-conteudo">
+        <div class="modal-conteudo">
 
-        <span class="fechar" id="fecharModal">&times;</span>
+            <span class="fechar" id="fecharModal">&times;</span>
 
-        <h2>Adicionar Guitarra</h2>
+            <h2>Adicionar Guitarra</h2>
 
-        <form id="formGuitarra">
+            <form id="formGuitarra">
 
-            <label for="serie">Série</label>
-            <input type="text" id="serie" required>
+                <label for="serie">Série</label>
+                <input type="text" id="serie" required>
 
-            <label for="Marcas">Marca</label>
-            <select id="Marcas" required>
-                <option value="">Selecionar Marca</option>
-                <option value="Fender">Fender</option>
-                <option value="Gibson">Gibson</option>
-                <option value="Ibanez">Ibanez</option>
-                <option value="Strenberg">Strenberg</option>
-                <option value="Tagima">Tagima</option>
-            </select>
+                <label for="Marcas">Marca</label>
+                <select id="Marcas" required>
+                    <option value="">Selecionar Marca</option>
+                    <option value="Fender">Fender</option>
+                    <option value="Gibson">Gibson</option>
+                    <option value="Ibanez">Ibanez</option>
+                    <option value="Strenberg">Strenberg</option>
+                    <option value="Tagima">Tagima</option>
+                </select>
 
-            <label for="modelo">Modelo</label>
-            <select id="modelo" required>
-                <option value="">Selecionar Modelo</option>
-                <option value="Stratocaster">Stratocaster</option>
-                <option value="Les Paul">Les Paul</option>
-                <option value="Telecaster">Telecaster</option>
-                <option value="Superstrato">Superstrato</option>
-            </select>
+                <label for="modelo">Modelo</label>
+                <select id="modelo" required>
+                    <option value="">Selecionar Modelo</option>
+                    <option value="Stratocaster">Stratocaster</option>
+                    <option value="Les Paul">Les Paul</option>
+                    <option value="Telecaster">Telecaster</option>
+                    <option value="Superstrato">Superstrato</option>
+                </select>
 
-            <label for="ano">Ano de fabricação</label>
-            <input type="number" id="ano" placeholder="Ex: 2024" required>
+                <label for="ano">Ano de fabricação</label>
+                <input type="number" id="ano" placeholder="Ex: 2024" required>
 
-            <button type="submit">Cadastrar</button>
+                <button type="submit">Cadastrar</button>
 
-        </form>
+            </form>
 
-    </div>
-
-</div>
-
-<!-- Histórico -->
- <div class="conteudo-historico" id="modalHistorico">
-
-    <div class="historico-conteudo">
-
-        <span class="fechar" id="fecharHistorico">&times;</span>
-
-        <h2>Minhas Guitarras</h2>
-
-        <div id="guitarras">
-            Carregando guitarras...
         </div>
 
     </div>
 
-</div>
+    <!-- Histórico -->
+    <div class="conteudo-historico" id="modalHistorico">
 
-<div class="botoes">
-    <button class="botao1" id="abrirModal" title="Cadastro">
-        cadastra <br> guitarra +
-    </button>
+        <div class="historico-conteudo">
 
-    <button class="botaohistorico" id="historico">
-        Ver guitarras
-    </button>
+            <span class="fechar" id="fecharHistorico">&times;</span>
 
-    <button class="botao3" id="excluirguitar">
-        Ecluir instrumento
-    </button>
-</div>
+            <h2>Minhas Guitarras</h2>
+
+            <ol id="guitarras"> Carregando guitarras...</ol>
+
+        </div>
+    </div>
+    <!-- excluir instrumento -->
+    <div class="excluir" id="modalExcluir">
+        <div class="Conteudo-excluir">
+            <span class="fechar" id="fecharExcluir">&times;</span>
+            <h2>Excluir</h2>
+            <button>Excluir</button>
+        </div>
+    </div>
+
+    <div class="botoes">
+        <button class="botao1" id="abrirModal" title="Cadastro">
+            cadastra <br> guitarra +
+        </button>
+
+        <button class="botaohistorico" id="historico">
+            Ver guitarras
+        </button>
+
+        <button class="botao3" id="excluirguitar">
+            Excluir instrumento
+        </button>
+    </div>
 
 
 

@@ -4,57 +4,71 @@ const API = "https://6abd960e5121d616d90cf566.mockapi.io/Guitarras/Historico";
 // MODAIS
 const modalCadastro = document.getElementById("modalCadastro");
 const modalHistorico = document.getElementById("modalHistorico");
+const modalExcluir = document.getElementById("modalExcluir");
 
-// BOTÕES
+// BOTÕES DE ABRIR
 const abrirCadastro = document.getElementById("abrirModal");
-const fecharCadastro = document.getElementById("fecharModal");
-
 const abrirHistorico = document.getElementById("historico");
-const fecharHistorico = document.getElementById("fecharHistorico");
+const abrirExcluir = document.getElementById("excluirguitar");
 
-// FORMULÁRIO
+// BOTÕES DE FECHAR
+const fecharCadastro = document.getElementById("fecharModal");
+const fecharHistorico = document.getElementById("fecharHistorico");
+const fecharExcluir = document.getElementById("fecharExcluir");
+
+// FORMULÁRIO E LISTA
 const form = document.getElementById("formGuitarra");
 const container = document.getElementById("guitarras");
 
-
+// ABRIR MODAIS
 abrirCadastro.addEventListener("click", () => {
-    modalHistorico.style.display = "none";
+    fecharTodos();
     modalCadastro.style.display = "flex";
 });
 
+abrirHistorico.addEventListener("click", () => {
+    fecharTodos();
+    modalHistorico.style.display = "flex";
+    buscarGuitarras();
+});
+
+abrirExcluir.addEventListener("click", () => {
+    fecharTodos();
+    modalExcluir.style.display = "flex";
+    buscarGuitarrasExcluir();
+});
+
+// FECHAR MODAIS
 fecharCadastro.addEventListener("click", () => {
     modalCadastro.style.display = "none";
 });
 
-abrirHistorico.addEventListener("click", () => {
-    modalCadastro.style.display = "none";
-    modalHistorico.style.display = "flex";
-
-    buscarGuitarras();
-});
-
-// botao de fechar historico
 fecharHistorico.addEventListener("click", () => {
     modalHistorico.style.display = "none";
 });
 
-// botao de fechar 
-[modalCadastro, modalHistorico].forEach(modal => {
+fecharExcluir.addEventListener("click", () => {
+    modalExcluir.style.display = "none";
+});
 
+// FECHAR TODOS
+function fecharTodos() {
+    modalCadastro.style.display = "none";
+    modalHistorico.style.display = "none";
+    modalExcluir.style.display = "none";
+}
+
+// FECHAR CLICANDO FORA
+[modalCadastro, modalHistorico, modalExcluir].forEach(modal => {
     modal.addEventListener("click", (event) => {
-
         if (event.target === modal) {
             modal.style.display = "none";
         }
-
     });
-
 });
 
-
-// cadastrar guitarras
+// CADASTRAR GUITARRA
 form.addEventListener("submit", async (event) => {
-
     event.preventDefault();
 
     const guitarra = {
@@ -65,38 +79,30 @@ form.addEventListener("submit", async (event) => {
     };
 
     try {
-
         const resposta = await fetch(API, {
-
             method: "POST",
-
             headers: {
                 "Content-Type": "application/json"
             },
-
             body: JSON.stringify(guitarra)
-
         });
 
         if (!resposta.ok) {
-            throw new Error("Erro ao cadastrar guitarra");
+            throw new Error("Erro ao cadastrar");
         }
 
         alert("Guitarra cadastrada com sucesso!");
 
         form.reset();
-
         modalCadastro.style.display = "none";
 
     } catch (erro) {
-
         console.error(erro);
         alert("Erro ao cadastrar guitarra.");
-
     }
-
 });
 
+// BUSCAR GUITARRAS
 async function buscarGuitarras() {
 
     container.innerHTML = "Carregando guitarras...";
@@ -114,13 +120,17 @@ async function buscarGuitarras() {
         container.innerHTML = "";
 
         if (guitarras.length === 0) {
+
             container.textContent = "Nenhuma guitarra cadastrada.";
+
             return;
+
         }
 
-        guitarras.forEach(guitarra => {
+        guitarras.forEach((guitarra) => {
 
             const card = document.createElement("div");
+
             card.classList.add("guitarra-card");
 
             const titulo = document.createElement("h3");
@@ -144,8 +154,87 @@ async function buscarGuitarras() {
     } catch (erro) {
 
         console.error(erro);
-        container.textContent = "Erro ao carregar guitarras.";
+
+        container.textContent = "Não foi possível carregar as guitarras.";
 
     }
 
+}
+
+// LISTAR GUITARRAS PARA EXCLUSÃO
+async function buscarGuitarrasExcluir() {
+    const conteudoExcluir = document.querySelector(".Conteudo-excluir");
+
+    // Mantém o título e o botão de fechar
+    conteudoExcluir.querySelectorAll(".lista-excluir").forEach(el => el.remove());
+
+    const lista = document.createElement("div");
+    lista.classList.add("lista-excluir");
+    lista.textContent = "Carregando guitarras...";
+
+    conteudoExcluir.appendChild(lista);
+
+    try {
+        const resposta = await fetch(API);
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao buscar guitarras");
+        }
+
+        const guitarras = await resposta.json();
+        lista.innerHTML = "";
+
+        if (guitarras.length === 0) {
+            lista.textContent = "Nenhuma guitarra cadastrada.";
+            return;
+        }
+
+        guitarras.forEach(guitarra => {
+            const item = document.createElement("div");
+            item.classList.add("item-excluir");
+
+            const texto = document.createElement("span");
+            texto.textContent =
+                `${guitarra.Modelo} - ${guitarra.Marca} - Série: ${guitarra.serie}`;
+
+            const botao = document.createElement("button");
+            botao.textContent = "Excluir";
+
+            botao.addEventListener("click", () => {
+                excluirGuitarra(guitarra.id);
+            });
+
+            item.append(texto, botao);
+            lista.appendChild(item);
+        });
+
+    } catch (erro) {
+        console.error(erro);
+        lista.textContent = "Erro ao carregar guitarras.";
+    }
+}
+
+// EXCLUIR GUITARRA
+async function excluirGuitarra(id) {
+    const confirmar = confirm("Tem certeza que deseja excluir esta guitarra?");
+
+    if (!confirmar) return;
+
+    try {
+        const resposta = await fetch(`${API}/${id}`, {
+            method: "DELETE"
+        });
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao excluir guitarra");
+        }
+
+        alert("Guitarra excluída com sucesso!");
+
+        buscarGuitarrasExcluir();
+
+    } catch (erro) {
+        console.error(erro);
+        alert("Erro ao excluir guitarra.");
+    }
 }

@@ -36,11 +36,13 @@ button {
     border-radius: 20px;
 }
 
+
+
 .g-area {
     background-color: #2a2a2a;
     position: relative;
     border: #161616 solid 1px;
-    height: 400px;
+    height: 300px;
     width: 98%;
     display: flex;
     border-radius: 5px;
@@ -64,30 +66,24 @@ button {
 
 .conteudo-de-cadastro {
     display: none;
-
     position: fixed;
     inset: 0;
-
     background: rgba(0, 0, 0, 0.7);
-
     justify-content: center;
     align-items: center;
-
     z-index: 1000;
     padding: 15px;
 }
 
 .modal-conteudo {
-    background: white;
-
+    color: #ffffff;
+    background: rgb(55, 55, 55);
+    border: #626262;
     width: 100%;
     max-width: 400px;
-
     padding: 30px;
     border-radius: 15px;
-
     position: relative;
-
     animation: aparecer 0.3s ease;
 }
 
@@ -103,11 +99,11 @@ button {
 
 .modal-conteudo input,
 .modal-conteudo select {
+    color: #ffffff;
+    background-color: #585858;
     padding: 12px;
-
-    border: 1px solid #ccc;
+    border: 1px solid #585858;
     border-radius: 8px;
-
     outline: none;
     width: 100%;
     box-sizing: border-box;
@@ -115,22 +111,17 @@ button {
 
 .modal-conteudo form button {
     padding: 12px;
-
-    background: #222;
-    color: white;
-
+    background: #929292;
+    color: rgb(168, 63, 63);
     border: none;
     border-radius: 8px;
-
     cursor: pointer;
 }
 
 .fechar {
     position: absolute;
-
     right: 20px;
     top: 10px;
-
     font-size: 30px;
     cursor: pointer;
 }
@@ -179,53 +170,31 @@ button {
     gap: 20px;
 }
 
-.guitarra-card {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 3px 10px #0002;
-}
-
-.guitarra-card h3 {
-    margin-bottom: 12px;
-}
-
-.guitarra-card p {
-    margin: 8px 0;
-}
 
 /* FUNDO DO HISTÓRICO */
 .conteudo-historico {
     display: none;
-
     position: fixed;
     inset: 0;
-
     background: rgba(0, 0, 0, 0.7);
-
     justify-content: center;
     align-items: center;
-
     z-index: 1000;
     padding: 15px;
 }
 
 /* JANELA DO HISTÓRICO */
 .historico-conteudo {
+    color: #ccc;
+    border: #ffffff ;
     position: relative;
-
-    background: white;
-
+    background: rgb(37, 37, 37);
     width: 90%;
     max-width: 750px;
-
     max-height: 85vh;
     overflow-y: auto;
-
     padding: 30px;
-
     border-radius: 15px;
-
     animation: aparecer 0.3s ease;
 }
 
@@ -236,13 +205,75 @@ button {
 /* BOTÃO FECHAR */
 .historico-conteudo .fechar {
     position: absolute;
-
     right: 20px;
     top: 10px;
-
     font-size: 30px;
     cursor: pointer;
 }
+
+
+.excluir {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 15px;
+}
+
+.Conteudo-excluir {
+    color: #ffffff;
+    position: relative;
+    background: rgb(41, 41, 41);
+    width: 90%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.Conteudo-excluir .fechar {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.item-excluir {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    margin-top: 10px;
+    background: #626262;
+    border-radius: 8px;
+}
+
+.item-excluir button {
+    background: hsl(53, 29%, 65%);
+      border: #161616 solid 1px;
+    color: rgb(3, 3, 3);
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.item-excluir button:hover {
+    background-color: rgb(248, 200, 8);
+}
+
+@media (max-width: 500px) {
+    .item-excluir {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
 
 /* LISTA DE GUITARRAS */
 #guitarras {
@@ -256,10 +287,14 @@ button {
 
 /* cards do historico */
 .guitarra-card {
-    background: #f2f2f2;
+    background: #7b7a7a;
     padding: 20px;
     border-radius: 10px;
-    border: 1px solid #ddd;
+    border: 1px solid #2e2e2e;
+}
+
+.guitarra-card:hover {
+    transform: scale(1.05);
 }
 
 .guitarra-card h3 {
