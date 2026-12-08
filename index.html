@@ -15,12 +15,21 @@
     </header>
 
     <div class="g-area">
-        <div class="area-anim">
-            <img src="" alt="">
+
+        <div class="card-1">
+            <h4>Guitarras em estoque</h4>
+            <p class="p">0</p>
         </div>
+
+          <div class="card-2">
+            <h4>Modelos em estoque</h4>
+            <p class="p">0</p>
+            <p class="ico"> a b c d e f g</p>
+        </div>
+
     </div>
 
-    <!-- Modal de cadastro -->
+    <!-- Modal cadastro -->
     <div class="conteudo-de-cadastro" id="modalCadastro">
 
         <div class="modal-conteudo">
@@ -64,7 +73,7 @@
 
     </div>
 
-    <!-- Histórico -->
+    <!-- modal histórico -->
     <div class="conteudo-historico" id="modalHistorico">
 
         <div class="historico-conteudo">
@@ -86,9 +95,30 @@
         </div>
     </div>
 
+    <!-- Modal de pesquisa -->
+    <div class="modal-pesquisa" id="modalPesquisa">
+
+        <div class="pesquisa-conteudo">
+
+            <span class="fechar" id="fecharPesquisa">&times;</span>
+
+            <h2>Pesquisar instrumento</h2>
+
+            <div class="pesquisa">
+                <input type="text" id="buscarGuitarra" placeholder="ID, modelo ou marca...">
+
+                <button id="btnBuscar">Buscar</button>
+            </div>
+
+            <ol id="resultadoPesquisa"></ol>
+
+        </div>
+
+    </div>
+
     <div class="botoes">
         <button class="botao1" id="abrirModal" title="Cadastro">
-            cadastra <br> guitarra +
+            Cadastra guitarra
         </button>
 
         <button class="botaohistorico" id="historico">
@@ -97,6 +127,10 @@
 
         <button class="botao3" id="excluirguitar">
             Excluir instrumento
+        </button>
+
+        <button class="botao4" id="abrirpesquisa">
+            Pesquisa
         </button>
     </div>
 
