@@ -335,3 +335,25 @@ async function buscarInstrumento() {
         resultadoPesquisa.textContent = "Erro ao pesquisar instrumentos.";
     }
 }
+
+async function atualizarTotalGuitarras() {
+    const total = document.getElementById("totalGuitarras");
+
+    try {
+        const resposta = await fetch(API);
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao buscar guitarras");
+        }
+
+        const guitarras = await resposta.json();
+
+        total.textContent = guitarras.length;
+
+    } catch (erro) {
+        console.error(erro);
+        total.textContent = "Erro";
+    }
+}
+
+atualizarTotalGuitarras();
