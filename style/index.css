@@ -27,7 +27,7 @@ body {
     place-items: center;
 }
 
-h1{
+h1 {
     margin: 10px;
     font-family: 'principal';
     color: rgb(255, 255, 255);
@@ -35,19 +35,19 @@ h1{
 }
 
 h4 {
-position: relative;
-font-family: 'principal';
-font-weight: 200;
-position: static;
-margin: 10px;
+    position: relative;
+    font-family: 'principal';
+    font-weight: 200;
+    position: static;
+    margin: 10px;
 }
 
 .ico {
-font-family: 'icons';
+    font-family: 'icons';
 }
 
 .tit {
-     background-color: #2a2a2a;
+    background-color: #2a2a2a;
     position: relative;
     border: #161616 solid 1px;
     height: 100px;
@@ -63,12 +63,23 @@ font-family: 'icons';
     position: relative;
     border: #161616 solid 1px;
     height: 200px;
-    width: 70%;
+    width: 90%;
     display: flex;
     border-radius: 5px;
 }
 
-.card-1 {
+.botoes2 {
+    background-color: #2a2a2a;
+    top: 60px;
+    position: relative;
+    border: #161616 solid 1px;
+    height: 140px;
+    width: 90%;
+    border-radius: 5px;
+}
+
+.botaohistorico {
+    color: white;
     text-align: left;
     font-size: 30px;
     align-items: center;
@@ -82,6 +93,7 @@ font-family: 'icons';
 }
 
 .card-2 {
+    color: white;
     text-align: left;
     font-size: 30px;
     align-items: center;
@@ -94,7 +106,7 @@ font-family: 'icons';
     cursor: pointer;
 }
 
-.card-1:hover {
+.botaohistorico:hover {
     background-color: rgb(227, 53, 53);
     transform: scale(1.03);
     transition: background-color 0.3s ease, transform 0.3s ease;
@@ -120,47 +132,53 @@ button {
 }
 
 .botao1 {
-    font-size: 20px;
-    font-family: 'principal2';
-    background-color: #628bae;
+    color: white;
+    background-color: #72787d;
 }
 
-.botaohistorico {
-     font-size: 20px;
-    font-family: 'principal2';
-    background-color: #628bae;
+.botao2 {
+    color: white;
+    background-color: #72787d;
 }
 
 .botao3 {
-     font-size: 20px;
-    font-family: 'principal2';
-    background-color: #628bae;
+    color: white;
+    background-color: #72787d;
 }
 
 .botao4 {
-     font-size: 20px;
-    font-family: 'principal2';
-    background-color: #628bae;
+    color: white;
+    background-color: #72787d;
+    height: 100px;
+
 }
 
 .botao1:hover {
-transform: scale(1.1);
-transition: background-color 0.3s ease, transform 0.3s ease;
+    color: #000000;
+    transform: scale(1.01);
+    background-color: #cfcfcf;
+    transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
-.botaohistorico:hover {
-transform: scale(1.1);
-transition: background-color 0.3s ease, transform 0.3s ease;
+.botao2:hover {
+    color: #000000;
+    transform: scale(1.01);
+    background-color: #cfcfcf;
+    transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
 .botao3:hover {
-transform: scale(1.1);
-transition: background-color 0.3s ease, transform 0.3s ease;
+        color: #000000;
+    transform: scale(1.01);
+    background-color: #cfcfcf;
+    transition: background-color 0.3s ease, transform 0.3s eas
 }
 
 .botao4:hover {
-transform: scale(1.1);
-transition: background-color 0.3s ease, transform 0.3s ease;
+        color: #000000;
+    transform: scale(1.01);
+    background-color: #cfcfcf;
+    transition: background-color 0.3s ease, transform 0.3s eas
 }
 
 
@@ -281,9 +299,7 @@ transition: background-color 0.3s ease, transform 0.3s ease;
     margin-bottom: 20px;
 }
 
-.buscarGuitarra
-
-.pesquisa-conteudo .fechar {
+.buscarGuitarra .pesquisa-conteudo .fechar {
     position: absolute;
     right: 20px;
     top: 10px;
@@ -300,22 +316,22 @@ transition: background-color 0.3s ease, transform 0.3s ease;
     padding: 12px 18px;
     background: #e3c518;
     color: rgb(245, 245, 245);
-    border: black solid 1px; 
+    border: black solid 1px;
     border-radius: 8px;
     cursor: pointer;
 }
 
 #buscarGuitarra {
-     width: 100%;
-  max-width: 360px;
-  padding: 12px 14px;
-  font-size: 16px;
-  color: #1f2937;
-  background-color: #ffffff;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 8px;
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    width: 100%;
+    max-width: 360px;
+    padding: 12px 14px;
+    font-size: 16px;
+    color: #1f2937;
+    background-color: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 #buscarGuitarra::placeholder {
@@ -410,7 +426,7 @@ transition: background-color 0.3s ease, transform 0.3s ease;
 /* JANELA DO HISTÓRICO */
 .historico-conteudo {
     color: #ccc;
-    border: #ffffff ;
+    border: #ffffff;
     position: relative;
     background: rgb(37, 37, 37);
     width: 90%;
@@ -480,7 +496,7 @@ transition: background-color 0.3s ease, transform 0.3s ease;
 
 .item-excluir button {
     background: hsl(53, 29%, 65%);
-      border: #161616 solid 1px;
+    border: #161616 solid 1px;
     color: rgb(3, 3, 3);
     padding: 8px 12px;
     border-radius: 5px;
@@ -491,6 +507,105 @@ transition: background-color 0.3s ease, transform 0.3s ease;
     background-color: rgb(248, 200, 8);
 }
 
+
+/* MODAIS */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.65);
+
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-conteudo {
+    background: #404040;
+    width: 100%;
+    max-width: 500px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 12px;
+    position: relative;
+    color: #fdfeff;
+}
+
+.instrumento-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    margin-top: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.instrumento-item p {
+    margin: 4px 0;
+}
+
+.instrumento-item button {
+    background: #6b6b6b;
+    color: rgb(255, 255, 255);
+    border: none;
+    padding: 16px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    flex-shrink: 4;
+}
+
+.botaodeditar {
+    width: 100px;
+    background-color: #242424;
+}
+
+.instrumento-item button:hover {
+    background: #a49b5f;
+}
+
+/* FORMULÁRIO */
+#formEditar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#formEditar input,
+#formEditar select {
+    padding: 11px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#formEditar button {
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+@media (max-width: 480px) {
+    .modal-conteudo {
+        padding: 20px 15px;
+    }
+
+    .instrumento-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
 @media (max-width: 500px) {
     .item-excluir {
         flex-direction: column;
@@ -499,7 +614,7 @@ transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
 
-/* LISTA DE GUITARRAS */
+
 #guitarras {
     display: grid;
 
@@ -509,7 +624,6 @@ transition: background-color 0.3s ease, transform 0.3s ease;
     gap: 15px;
 }
 
-/* cards do historico */
 .guitarra-card {
     background: #7b7a7a;
     padding: 20px;
@@ -540,4 +654,16 @@ transition: background-color 0.3s ease, transform 0.3s ease;
         grid-template-columns: 1fr;
     }
 
+}
+
+#fecharModalAlterar {
+    cursor: pointer;
+    position: relative;
+    left: 240px;
+}
+
+#fecharModalEditar {
+    cursor: pointer;
+    position: relative;
+    left: 240px;
 }

@@ -16,12 +16,12 @@
 
     <div class="g-area">
 
-        <div class="card-1">
+        <div class="botaohistorico" id="historico">
             <h4>Guitarras em estoque</h4>
             <p class="p" id="totalGuitarras">0</p>
         </div>
 
-          <div class="card-2">
+        <div class="card-2">
             <h4>Modelos em estoque</h4>
             <p class="p">0</p>
             <p class="ico"> a b c d e f g</p>
@@ -116,26 +116,82 @@
 
     </div>
 
+
+    <!-- MODAL DA LISTA -->
+    <div id="modalEditar" class="modal">
+
+        <div class="modal-conteudo">
+
+            <span id="fecharModalEditar">&times;</span>
+
+            <h2>Instrumento Disponiveis</h2>
+
+            <div id="listaInstrumentos"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MODAL DE ALTERAÇÃO -->
+    <div id="modalAlterar" class="modal">
+
+        <div class="modal-conteudo">
+
+            <span id="fecharModalAlterar">&times;</span>
+
+            <h2>Editar instrumento</h2>
+
+            <form id="formEditar">
+
+                <input type="hidden" id="idEditar">
+
+                <label>Série:</label>
+                <input type="text" id="serieEditar" required>
+
+                <label>Marca:</label>
+                <select id="marcaEditar" required>
+                    <option value="">Selecionar marca</option>
+                    <option value="Fender">Fender</option>
+                    <option value="Gibson">Gibson</option>
+                    <option value="Ibanez">Ibanez</option>
+                    <option value="Yamaha">Yamaha</option>
+                    <option value="Tagima">Tagima</option>
+                </select>
+
+                <label>Modelo:</label>
+                <input type="text" id="modeloEditar" required>
+
+                <label>Ano:</label>
+                <input type="number" id="anoEditar" required>
+
+                <button class="botaodeditar" type="submit">Salvar alterações</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
     <div class="botoes">
         <button class="botao1" id="abrirModal" title="Cadastro">
             Cadastra guitarra
         </button>
-
-        <button class="botaohistorico" id="historico">
-            Ver guitarras
-        </button>
-
-        <button class="botao3" id="excluirguitar">
+        <button class="botao2" id="excluirguitar">
             Excluir instrumento
         </button>
-
-        <button class="botao4" id="abrirpesquisa">
-            Pesquisa
+        <button class="botao3" id="abrirModalEditar">
+            Lista de Instrumentos
         </button>
     </div>
 
+    <div class="botoes2">
+        <button class="botao4" id="abrirpesquisa">
+            Pesquisa instrumento
+        </button>
 
-
+    </div>
     <script src="./js/script.js"></script>
 
 </body>

@@ -6,18 +6,25 @@ const modalCadastro = document.getElementById("modalCadastro");
 const modalHistorico = document.getElementById("modalHistorico");
 const modalExcluir = document.getElementById("modalExcluir");
 const modalPesquisa = document.getElementById("modalPesquisa");
+const modalEditar = document.getElementById("modalEditar");
+const modalAlterar = document.getElementById("modalAlterar");
 
 // BOTÕES DE ABRIR
 const abrirCadastro = document.getElementById("abrirModal");
 const abrirHistorico = document.getElementById("historico");
 const abrirExcluir = document.getElementById("excluirguitar");
 const abrirPesquisa = document.getElementById("abrirpesquisa");
+const abrirModalEditar = document.getElementById("abrirModalEditar");
+const fecharModalEditar = document.getElementById("fecharModalEditar");
+const fecharModalAlterar = document.getElementById("fecharModalAlterar");
 
 // BOTÕES DE FECHAR
 const fecharCadastro = document.getElementById("fecharModal");
 const fecharHistorico = document.getElementById("fecharHistorico");
 const fecharExcluir = document.getElementById("fecharExcluir");
 const fecharPesquisa = document.getElementById("fecharPesquisa");
+const listaInstrumentos = document.getElementById("listaInstrumentos");
+const formEditar = document.getElementById("formEditar");
 
 // FORMULÁRIO E LISTA
 const form = document.getElementById("formGuitarra");
@@ -51,6 +58,13 @@ abrirPesquisa.addEventListener("click", () => {
     campoBusca.focus();
 });
 
+// ABRIR MODAL DE EDIÇÃO
+abrirModalEditar.addEventListener("click", () => {
+    fecharTodos();
+    modalEditar.style.display = "flex";
+    carregarInstrumentos();
+});
+
 // FECHAR MODAIS
 fecharCadastro.addEventListener("click", () => {
     modalCadastro.style.display = "none";
@@ -68,12 +82,22 @@ fecharPesquisa.addEventListener("click", () => {
     modalPesquisa.style.display = "none";
 });
 
+fecharModalEditar.addEventListener("click", () => {
+    modalEditar.style.display = "none";
+});
+
+fecharModalAlterar.addEventListener("click", () => {
+    modalAlterar.style.display = "none";
+});
+
 // FECHAR TODOS
 function fecharTodos() {
     modalCadastro.style.display = "none";
     modalHistorico.style.display = "none";
     modalExcluir.style.display = "none";
     modalPesquisa.style.display = "none";
+    modalEditar.style.display = "none";
+    modalAlterar.style.display = "none";
 }
 
 // FECHAR CLICANDO FORA
@@ -357,3 +381,141 @@ async function atualizarTotalGuitarras() {
 }
 
 atualizarTotalGuitarras();
+
+// CARREGAR LISTA DE INSTRUMENTOS PARA EDIÇÃO
+async function carregarInstrumentos() {
+
+    listaInstrumentos.innerHTML = "Carregando guitarras...";
+
+    try {
+        const resposta = await fetch(API);
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao buscar guitarras");
+        }
+
+        const guitarras = await resposta.json();
+
+        listaInstrumentos.innerHTML = "";
+
+        if (guitarras.length === 0) {
+            listaInstrumentos.textContent = "Nenhuma guitarra cadastrada.";
+            return;
+        }
+
+        guitarras.forEach(guitarra => {
+
+            const item = document.createElement("div");
+            item.classList.add("instrumento-item");
+
+            const texto = document.createElement("div");
+
+            const titulo = document.createElement("h3");
+            titulo.textContent = guitarra.Modelo;
+
+            const marca = document.createElement("p");
+            marca.textContent = "Marca: " + guitarra.Marca;
+
+            const serie = document.createElement("p");
+            serie.textContent = "Série: " + guitarra.serie;
+
+            texto.append(titulo, marca, serie);
+
+            const botao = document.createElement("button");
+            botao.textContent = "Editar";
+
+            botao.addEventListener("click", () => {
+                abrirEdicao(guitarra);
+            });
+
+            item.append(texto, botao);
+
+            listaInstrumentos.appendChild(item);
+
+        });
+
+    } catch (erro) {
+        console.error(erro);
+        listaInstrumentos.textContent = "Erro ao carregar guitarras.";
+    }
+}
+
+function abrirEdicao(guitarra) {
+
+    document.getElementById("idEditar").value = guitarra.id;
+
+    document.getElementById("serieEditar").value =
+        guitarra.serie;
+
+    document.getElementById("marcaEditar").value =
+        guitarra.Marca;
+
+    document.getElementById("modeloEditar").value =
+        guitarra.Modelo;
+
+    document.getElementById("anoEditar").value =
+        guitarra.ano;
+
+    modalEditar.style.display = "none";
+    modalAlterar.style.display = "flex";
+}
+
+// SALVAR EDIÇÃO
+formEditar.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const id = document.getElementById("idEditar").value;
+
+    const guitarraAtualizada = {
+
+        serie: document.getElementById("serieEditar").value,
+
+        Marca: document.getElementById("marcaEditar").value,
+
+        Modelo: document.getElementById("modeloEditar").value,
+
+        ano: Number(document.getElementById("anoEditar").value)
+
+    };
+
+    try {
+
+        const resposta = await fetch(`${API}/${id}`, {
+
+            method: "PUT",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(guitarraAtualizada)
+
+        });
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao atualizar guitarra");
+        }
+
+        alert("Guitarra atualizada com sucesso!");
+
+        formEditar.reset();
+
+        modalAlterar.style.display = "none";
+
+        atualizarTotalGuitarras();
+
+        // Atualiza a lista do histórico, se estiver aberta
+        if (modalHistorico.style.display === "flex") {
+            buscarGuitarras();
+        }
+
+    } catch (erro) {
+
+        console.error(erro);
+
+        alert("Erro ao atualizar guitarra.");
+
+    }
+
+});
