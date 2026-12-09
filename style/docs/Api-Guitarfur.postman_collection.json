@@ -1,0 +1,188 @@
+{
+  "info": {
+    "_postman_id": "9bb363d3-accc-4a15-a5ac-5c6f2e37af0d",
+    "name": "Api-Guitarfur",
+    "description": "StartFragment\n\n### **1\\. Os Métodos de Requisição no Postman**\n\n- **GET (Buscar/Ler):** Serve para consultar informações do servidor sem alterar nada.\n    \n    - _Exemplo:_ Pegar a lista de produtos da loja.\n        \n- **POST (Criar):** Serve para enviar dados e criar um novo registro no servidor.\n    \n    - _Exemplo:_ Cadastrar um produto novo enviando um JSON com nome e preço.\n        \n- **PUT (Atualizar Tudo):** Serve para alterar todas as informações de um registro existente.\n    \n    - _Exemplo:_ Mudar nome, preço e descrição de um produto de uma só vez.\n        \n- **PATCH (Atualizar um Pedaço):** Serve para alterar apenas uma informação específica de um registro.\n    \n    - _Exemplo:_ Mudar somente o preço de um produto, mantendo o restante igual.\n        \n- **DELETE (Excluir):** Serve para remover um registro do servidor.\n    \n    - _Exemplo:_ Apagar um produto do sistema passando o ID dele na URL.\n        \n\n### **2\\. O que acontece ao chamar** **`[https://fakestoreapi.com/productsmorango](https://fakestoreapi.com/productsmorango)`****?**\n\nQuando você faz uma requisição **GET** para esse endereço no Postman, acontece o seguinte:\n\n1. **Status de Erro:** O Postman vai mostrar o código **`404 Not Found`** (Recurso Não Encontrado), pois a palavra `morango` ficou grudada em `products`, criando um endereço que não existe na API.\n    \n2. **Resposta da Tela (Body):**\n    \n    - A _FakeStoreAPI_ retorna **`null`** (nulo/vazio) quando uma rota não existe.\n        \n    - JSON{ \"error\": \"Not Found\", \"message\": \"Rota não encontrada\"}\n        \n3. **Como Corrigir:** O endereço correto para listar os produtos é `[https://fakestoreapi.com/products](https://fakestoreapi.com/products)`. Caso queira buscar algo específico por categoria ou filtro, deve-se usar os parâmetros de busca corretos fornecidos pela API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58165125",
+    "_collection_link": "https://go.postman.co/collection/58165125-9bb363d3-accc-4a15-a5ac-5c6f2e37af0d?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Consultar_instrumentos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://6abd960e5121d616d90cf566.mockapi.io/Guitarras/Historico",
+          "protocol": "https",
+          "host": [
+            "6abd960e5121d616d90cf566",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "Guitarras",
+            "Historico"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Teste_de_erro",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://6abd960e5121d616d90cf566.mockapi.io/Guitarras/dfsd",
+          "protocol": "https",
+          "host": [
+            "6abd960e5121d616d90cf566",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "Guitarras",
+            "dfsd"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar_um_instrumento",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://6abd960e5121d616d90cf566.mockapi.io/Guitarras/Historico/7",
+          "protocol": "https",
+          "host": [
+            "6abd960e5121d616d90cf566",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "Guitarras",
+            "Historico",
+            "7"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Adicionar_instrumento",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "  {\r\n    \"Modelo\": \"Superstrato\",\r\n    \"Marca\": \"Tagima\",\r\n    \"serie\": \"S7\",\r\n    \"ano\": 1988,\r\n    \"id\": \"9\"\r\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://6abd960e5121d616d90cf566.mockapi.io/Guitarras/Historico",
+          "protocol": "https",
+          "host": [
+            "6abd960e5121d616d90cf566",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "Guitarras",
+            "Historico"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Atualizar_instrumento",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"Modelo\": \"Stratocaster\",\r\n    \"Marca\": \"Fender\",\r\n    \"serie\": \"serie 6\",\r\n    \"ano\": 1796336134,\r\n    \"id\": \"6\"\r\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://6abd960e5121d616d90cf566.mockapi.io/Guitarras/Historico/7",
+          "protocol": "https",
+          "host": [
+            "6abd960e5121d616d90cf566",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "Guitarras",
+            "Historico",
+            "7"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Atualizar_instrumento_parcialmente",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"Modelo\": \"Juninho Afran\",\r\n    \"id\": \"8\"\r\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://fakestoreapi.com/products/10",
+          "protocol": "https",
+          "host": [
+            "fakestoreapi",
+            "com"
+          ],
+          "path": [
+            "products",
+            "10"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Excluir_instrumento",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://6abd960e5121d616d90cf566.mockapi.io/Guitarras/Historico/8",
+          "protocol": "https",
+          "host": [
+            "6abd960e5121d616d90cf566",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "Guitarras",
+            "Historico",
+            "8"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
