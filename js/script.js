@@ -117,7 +117,8 @@ form.addEventListener("submit", async (event) => {
         serie: document.getElementById("serie").value,
         Marca: document.getElementById("Marcas").value,
         Modelo: document.getElementById("modelo").value,
-        ano: Number(document.getElementById("ano").value)
+        ano: Number(document.getElementById("ano").value),
+        captacao: document.getElementById("captacao").value
     };
 
     try {
@@ -187,7 +188,12 @@ async function buscarGuitarras() {
             const ano = document.createElement("p");
             ano.textContent = "Ano: " + guitarra.ano;
 
-            card.append(titulo, serie, marca, ano);
+            const captacao = document.createElement("p");
+            captacao.textContent = "Captação: " + guitarra.captacao;
+
+
+
+            card.append(titulo, serie, marca, ano, captacao);
 
             container.appendChild(card);
 
@@ -453,9 +459,6 @@ function abrirEdicao(guitarra) {
     document.getElementById("modeloEditar").value =
         guitarra.Modelo;
 
-    document.getElementById("anoEditar").value =
-        guitarra.ano;
-
     modalEditar.style.display = "none";
     modalAlterar.style.display = "flex";
 }
@@ -475,7 +478,7 @@ formEditar.addEventListener("submit", async (event) => {
 
         Modelo: document.getElementById("modeloEditar").value,
 
-        ano: Number(document.getElementById("anoEditar").value)
+        ano: Number(document.getElementById("anoEditar").value),
 
     };
 
